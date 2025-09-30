@@ -1,8 +1,11 @@
 export enum FACTION {
     arborec = "The Arborec",
     argent = "The Argent Flight - BREAKTHROUGH NOT REVEALED",
+    bastion = "The Last Bastion", 
     creuss = "The Ghosts of Creuss",
+    deepwrought = "The Deepwrought Scholarate",
     empyrean = "The Empyrean - BREAKTHROUGH NOT REVEALED",
+    firmament = "The Firmament", 
     hacan = "The Emirates of Hacan - BREAKTHROUGH NOT REVEALED",
     jolnar = "The Universities of Jol-Nar - BREAKTHROUGH NOT REVEALED",
     keleres = "The Council Keleres - BREAKTHROUGH NOT REVEALED",
@@ -11,17 +14,19 @@ export enum FACTION {
     mahact = "The Mahact Gene-Sorcerers - BREAKTHROUGH NOT REVEALED",
     mentak = "The Mentak Coalition - BREAKTHROUGH NOT REVEALED",
     muaat = "The Embers of Muaat",
-    naalu = "The Naalu Collective - BREAKTHROUGH NOT REVEALED",
-    naazrokha = "The Naaz-Rokha Alliance - BREAKTHROUGH NOT REVEALED",
+    naalu = "The Naalu Collective",
+    naazrokha = "The Naaz-Rokha Alliance",
     nekro = "The Nekro Virus - BREAKTHROUGH NOT REVEALED",
     nomad = "The Nomad - BREAKTHROUGH NOT REVEALED",
     norr = "Sardakk N'orr",
+    obsidian = "The Obsidian", 
     ralnel = "Ral Nel Consortium - Starting Tech Unknown",
-    saar = "The Clan of Saar - BREAKTHROUGH NOT REVEALED",
+    rebellion = "The Crimson Rebellion", 
+    saar = "The Clan of Saar",
     sol = "The Federation of Sol",
     ul = "The Titans of Ul - BREAKTHROUGH NOT REVEALED",
     vuilraith = "The Vuil'raith Cabal",
-    winnu = "The Winnu - Starting Tech Not Working",
+    winnu = "The Winnu",
     xxcha = "The Xxcha Kingdom - BREAKTHROUGH NOT REVEALED",
     yin = "The Yin Brotherhood",
     yssaril = "The Yssaril Tribes - BREAKTHROUGH NOT REVEALED"
@@ -48,6 +53,7 @@ export enum COLOR {
 export type Factions = {
     name: FACTION;
     startingTech: string[];
+    techSelectCount?: number;
     breakthrough: BREAKTHROUGH;
 }
 
@@ -71,8 +77,15 @@ export const FACTIONS: Factions[] = [
     },
     {
         name: FACTION.argent,
-        startingTech: ["Sarween Tools", "Neural Motivator", "Plasma Scoring"], // Chooses 2 from 3 options at start: Sarween Tools, Neural Motivator, Plasma Scoring
+        startingTech: ["Sarween Tools", "Neural Motivator", "Plasma Scoring"], 
+        techSelectCount: 2,
         breakthrough: BREAKTHROUGH.BlueGreen
+    },
+    {
+        name: FACTION.bastion,
+        startingTech: ["Antimass Deflectors", "Dark Energy Tap", "Sarween Tools", "Scanlink Drone Network"], //one blue0 or one yellow0
+        techSelectCount: 1,
+        breakthrough: BREAKTHROUGH.RedYellow
     },
     {
         name: FACTION.creuss,
@@ -80,9 +93,38 @@ export const FACTIONS: Factions[] = [
         breakthrough: BREAKTHROUGH.BlueYellow
     },
     {
+        name: FACTION.deepwrought,
+        startingTech: [
+            "Antimass Deflectors",
+            "Dark Energy Tap",
+            "Plasma Scoring",
+            "AI Development Algorithm",
+            "Sarween Tools",
+            "Scanlink Drone Network",
+            "Neural Motivator",
+            "Psychoarchaeology",
+            "Gravity Drive",
+            "Sling Relay",
+            "Magen Defense Grid",
+            "Self Assembly Routines",
+            "Graviton Laser System",
+            "Predictive Intelligence",
+            "Dacxive Animators",
+            "Bio-Stims"
+        ], // Chooses any 1 level 0 technology at start
+        techSelectCount: 2,
+        breakthrough: BREAKTHROUGH.YellowGreen
+    },
+    {
         name: FACTION.empyrean,
         startingTech: ["Dark Energy Tap"],
         breakthrough: BREAKTHROUGH.BlueGreen
+    },
+    {
+        name: FACTION.firmament,
+        startingTech: ["Neural Motivator", "Psychoarchaeology", "Sarween Tools", "Scanlink Drone Network"],//yellow0 or green0
+        techSelectCount: 1,
+        breakthrough: BREAKTHROUGH.YellowGreen
     },
     {
         name: FACTION.hacan,
@@ -127,7 +169,7 @@ export const FACTIONS: Factions[] = [
     {
         name: FACTION.naalu,
         startingTech: ["Neural Motivator", "Sarween Tools"],
-        breakthrough: BREAKTHROUGH.BlueGreen
+        breakthrough: BREAKTHROUGH.RedGreen
     },
     {
         name: FACTION.naazrokha,
@@ -151,8 +193,19 @@ export const FACTIONS: Factions[] = [
     },
     {
         name: FACTION.ralnel,
-        startingTech: [], 
+        startingTech: [],  // unknown
         breakthrough: BREAKTHROUGH.YellowGreen
+    },
+    {
+        name: FACTION.rebellion,
+        startingTech: [
+            "Antimass Deflectors",
+            "Dark Energy Tap",
+            "Plasma Scoring",
+            "AI Development Algorithm"
+        ],   // 1 blue0 or red0
+        techSelectCount: 1,
+        breakthrough: BREAKTHROUGH.BlueRed
     },
     {
         name: FACTION.saar,
@@ -176,7 +229,8 @@ export const FACTIONS: Factions[] = [
     },
     {
         name: FACTION.winnu,
-        startingTech: [], // Chooses any 1 level 0 technology at start
+        startingTech: ["Antimass Deflectors", "Dark Energy Tap", "Plasma Scoring", "AI Development Algorithm", "Sarween Tools", "Scanlink Drone Network", "Neural Motivator", "Psychoarchaeology"], // Chooses any 1 level 0 technology at start
+        techSelectCount: 1,
         breakthrough: BREAKTHROUGH.BlueRed
     },
     {
@@ -195,6 +249,8 @@ export const FACTIONS: Factions[] = [
         breakthrough: BREAKTHROUGH.BlueGreen
     }
 ];
+
+
 
 export const GENERAL_TECHNOLOGIES: Tech[] = [
     // Blue
@@ -587,6 +643,30 @@ export const FACTION_TECHNOLOGIES: Tech[] = [
         faction: FACTION.argent
     },
     
+    // The Last Bastion
+    {
+        name: "4X4IC \"HELIOS\" VI",
+        color: COLOR.Unit,
+        preReqs: {
+            blue: 0,
+            red: 0,
+            yellow: 2,
+            green: 0,
+        },
+        faction: FACTION.bastion,
+    },
+    {
+        name: "Proxima Targeting VI",
+        color: COLOR.Red,
+        preReqs: {
+            blue: 0,
+            red: 1,
+            yellow: 0,
+            green: 0,
+        },
+        faction: FACTION.bastion
+    },
+    
     // The Ghosts of Creuss
     {
         name: "Dimensional Splicer",
@@ -611,6 +691,30 @@ export const FACTION_TECHNOLOGIES: Tech[] = [
         faction: FACTION.creuss,
     },
     
+    // Deepwrought Scholarate
+    {
+        name: "Radical Advancement",
+        color: COLOR.Green,
+        preReqs: {
+            blue: 0,
+            red: 0,
+            yellow: 0,
+            green: 1,
+        },
+        faction: FACTION.deepwrought,
+    },
+    {
+        name: "Hydrothermal Mining",
+        color: COLOR.Green,
+        preReqs: {
+            blue: 0,
+            red: 0,
+            yellow: 0,
+            green: 1,
+        },
+        faction: FACTION.deepwrought,
+    },
+    
     // The Empyrean
     {
         name: "Aetherstream",
@@ -633,6 +737,30 @@ export const FACTION_TECHNOLOGIES: Tech[] = [
             green: 1,
         },
         faction: FACTION.empyrean,
+    },
+
+    // The Firmament
+    {
+        name: "Planesplitter",
+        color: COLOR.Yellow,
+        preReqs: {
+            blue: 0,
+            red: 0,
+            yellow: 2,
+            green: 0,
+        },
+        faction: FACTION.firmament,
+    },
+    {
+        name: "Neural Parasite",
+        color: COLOR.Green,
+        preReqs: {
+            blue: 0,
+            red: 0,
+            yellow: 0,
+            green: 2,
+        },
+        faction: FACTION.firmament,
     },
     
     // The Emirates of Hacan
@@ -945,6 +1073,54 @@ export const FACTION_TECHNOLOGIES: Tech[] = [
             green: 0,
         },
         faction: FACTION.norr,
+    },
+    
+    // The Ral Nel Consortium
+    {
+        name: "Linksip II",
+        color: COLOR.Unit,
+        preReqs: {
+            blue: 0,
+            red: 2,
+            yellow: 0,
+            green: 0,
+        },
+        faction: FACTION.ralnel
+    },
+    {
+        name: "Nanomachines",
+        color: COLOR.Red,
+        preReqs: {
+            blue: 0,
+            red: 1,
+            yellow: 0,
+            green: 0,
+        },
+        faction: FACTION.ralnel,
+    },
+    
+    // Crimson Rebellion
+    {
+        name: "Exile II",
+        color: COLOR.Unit,
+        preReqs: {
+            blue: 0,
+            red: 2,
+            yellow: 0,
+            green: 0,
+        },
+        faction: FACTION.rebellion
+    },
+    {
+        name: "Subatomic Splicer",
+        color: COLOR.Yellow,
+        preReqs: {
+            blue: 0,
+            red: 0,
+            yellow: 1,
+            green: 0,
+        },
+        faction: FACTION.rebellion,
     },
     
     // The Clan of Saar

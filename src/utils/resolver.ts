@@ -15,12 +15,27 @@ export interface PlayerTechCounts {
 
 function getTechColorBasis(faction: FACTION) {
   return FACTIONS.find((f) => f.name === faction)!.startingTech.map(
-    (tech) => GENERAL_TECHNOLOGIES.find((t) => t.name === tech)!.color
+    (tech) => {
+      console.log(tech);
+      return GENERAL_TECHNOLOGIES.find((t) => t.name === tech)!.color
+    }
   );
 }
 
-export function getTechPrereqs(faction: FACTION) {
-  const colors = getTechColorBasis(faction);
+export function getTechPrereqs(faction: string, variableStartingTechs?: string[]) {
+  const selectedFaction = FACTIONS.find((f) => f.name === faction);
+  let colors: COLOR[];
+
+  if (variableStartingTechs !== undefined) {
+    colors = variableStartingTechs.map(
+    (tech) => {
+      return GENERAL_TECHNOLOGIES.find((t) => t.name === tech)!.color
+    }
+  );
+  } else {
+    colors = getTechColorBasis(selectedFaction!.name);
+  }
+  
 
   return {
     blue: colors.filter((c) => c === COLOR.Blue).length,
@@ -31,10 +46,21 @@ export function getTechPrereqs(faction: FACTION) {
 }
 
 export function getTechPrereqsBreakthrough(
-  faction: FACTION,
-  breakthrough: BREAKTHROUGH
+  faction: string, variableStartingTechs?: string[]
 ) {
-  const colors = getTechColorBasis(faction);
+  const selectedFaction = FACTIONS.find(f => f.name === faction);
+  const breakthrough = selectedFaction!.breakthrough;
+  let colors: COLOR[];
+  
+  if (variableStartingTechs !== undefined) {
+    colors = variableStartingTechs.map(
+    (tech) => {
+      return GENERAL_TECHNOLOGIES.find((t) => t.name === tech)!.color
+    }
+  );
+  } else {
+    colors = getTechColorBasis(selectedFaction!.name);
+  } 
 
   const blue = colors.filter((c) => c === COLOR.Blue).length;
   const red = colors.filter((c) => c === COLOR.Red).length;
