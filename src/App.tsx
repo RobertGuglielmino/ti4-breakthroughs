@@ -51,6 +51,8 @@ function App() {
       distance += Math.max(0, tech.preReqs.yellow - prereqs.yellow);
       distance += Math.max(0, tech.preReqs.green - prereqs.green);
 
+      if (currentFaction === FACTION.jolnar && distance >= 2) distance--;
+
       map[distance + 1].push(tech);
     });
 

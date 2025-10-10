@@ -16,7 +16,6 @@ export interface PlayerTechCounts {
 function getTechColorBasis(faction: FACTION) {
   return FACTIONS.find((f) => f.name === faction)!.startingTech.map(
     (tech) => {
-      console.log(tech);
       return GENERAL_TECHNOLOGIES.find((t) => t.name === tech)!.color
     }
   );

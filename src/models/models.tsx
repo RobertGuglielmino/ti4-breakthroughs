@@ -1,35 +1,35 @@
 export enum FACTION {
     arborec = "The Arborec",
-    argent = "The Argent Flight - BREAKTHROUGH NOT REVEALED",
+    argent = "The Argent Flight", 
     bastion = "The Last Bastion", 
     creuss = "The Ghosts of Creuss",
     deepwrought = "The Deepwrought Scholarate",
-    empyrean = "The Empyrean - BREAKTHROUGH NOT REVEALED",
+    empyrean = "The Empyrean",
     firmament = "The Firmament", 
-    hacan = "The Emirates of Hacan - BREAKTHROUGH NOT REVEALED",
-    jolnar = "The Universities of Jol-Nar - BREAKTHROUGH NOT REVEALED",
-    keleres = "The Council Keleres - BREAKTHROUGH NOT REVEALED",
+    hacan = "The Emirates of Hacan", 
+    jolnar = "The Universities of Jol-Nar", 
+    keleres = "The Council Keleres", 
     l1z1x = "The L1z1x Mindnet",
     letnev = "The Barony of Letnev",
-    mahact = "The Mahact Gene-Sorcerers - BREAKTHROUGH NOT REVEALED",
-    mentak = "The Mentak Coalition - BREAKTHROUGH NOT REVEALED",
+    mahact = "The Mahact Gene-Sorcerers", 
+    mentak = "The Mentak Coalition", 
     muaat = "The Embers of Muaat",
     naalu = "The Naalu Collective",
     naazrokha = "The Naaz-Rokha Alliance",
-    nekro = "The Nekro Virus - BREAKTHROUGH NOT REVEALED",
-    nomad = "The Nomad - BREAKTHROUGH NOT REVEALED",
+    nekro = "The Nekro Virus", //none
+    nomad = "The Nomad", 
     norr = "Sardakk N'orr",
     obsidian = "The Obsidian", 
-    ralnel = "Ral Nel Consortium - Starting Tech Unknown",
+    ralnel = "Ral Nel Consortium",
     rebellion = "The Crimson Rebellion", 
     saar = "The Clan of Saar",
     sol = "The Federation of Sol",
-    ul = "The Titans of Ul - BREAKTHROUGH NOT REVEALED",
+    ul = "The Titans of Ul", 
     vuilraith = "The Vuil'raith Cabal",
     winnu = "The Winnu",
-    xxcha = "The Xxcha Kingdom - BREAKTHROUGH NOT REVEALED",
+    xxcha = "The Xxcha Kingdom", 
     yin = "The Yin Brotherhood",
-    yssaril = "The Yssaril Tribes - BREAKTHROUGH NOT REVEALED"
+    yssaril = "The Yssaril Tribes" 
 };
 
 
@@ -79,7 +79,7 @@ export const FACTIONS: Factions[] = [
         name: FACTION.argent,
         startingTech: ["Sarween Tools", "Neural Motivator", "Plasma Scoring"], 
         techSelectCount: 2,
-        breakthrough: BREAKTHROUGH.BlueGreen
+        breakthrough: BREAKTHROUGH.BlueYellow
     },
     {
         name: FACTION.bastion,
@@ -129,17 +129,17 @@ export const FACTIONS: Factions[] = [
     {
         name: FACTION.hacan,
         startingTech: ["Antimass Deflectors", "Sarween Tools"],
-        breakthrough: BREAKTHROUGH.BlueGreen
+        breakthrough: BREAKTHROUGH.RedYellow
     },
     {
         name: FACTION.jolnar,
         startingTech: ["Neural Motivator", "Antimass Deflectors", "Sarween Tools", "Plasma Scoring"],
-        breakthrough: BREAKTHROUGH.BlueGreen
+        breakthrough: BREAKTHROUGH.YellowGreen
     },
     {
         name: FACTION.keleres,
         startingTech: ["Predictive Intelligence"],
-        breakthrough: BREAKTHROUGH.BlueGreen
+        breakthrough: BREAKTHROUGH.YellowGreen
     },
     {
         name: FACTION.l1z1x,
@@ -154,12 +154,12 @@ export const FACTIONS: Factions[] = [
     {
         name: FACTION.mahact,
         startingTech: ["Bio-Stims", "Psychoarchaeology"],
-        breakthrough: BREAKTHROUGH.BlueGreen
+        breakthrough: BREAKTHROUGH.YellowGreen
     },
     {
         name: FACTION.mentak,
         startingTech: ["Sarween Tools", "Plasma Scoring"],
-        breakthrough: BREAKTHROUGH.BlueGreen
+        breakthrough: BREAKTHROUGH.YellowGreen
     },
     {
         name: FACTION.muaat,
@@ -184,7 +184,7 @@ export const FACTIONS: Factions[] = [
     {
         name: FACTION.nomad,
         startingTech: ["Sling Relay"],
-        breakthrough: BREAKTHROUGH.BlueGreen
+        breakthrough: BREAKTHROUGH.YellowGreen
     },
     {
         name: FACTION.norr,
@@ -193,7 +193,7 @@ export const FACTIONS: Factions[] = [
     },
     {
         name: FACTION.ralnel,
-        startingTech: [],  // unknown
+        startingTech: [],  // 1 red0 or green0
         breakthrough: BREAKTHROUGH.YellowGreen
     },
     {
@@ -220,7 +220,7 @@ export const FACTIONS: Factions[] = [
     {
         name: FACTION.ul,
         startingTech: ["Scanlink Drone Network", "Antimass Deflectors"],
-        breakthrough: BREAKTHROUGH.BlueGreen
+        breakthrough: BREAKTHROUGH.YellowGreen
     },
     {
         name: FACTION.vuilraith,
@@ -236,7 +236,7 @@ export const FACTIONS: Factions[] = [
     {
         name: FACTION.xxcha,
         startingTech: ["Graviton Laser System"],
-        breakthrough: BREAKTHROUGH.BlueGreen
+        breakthrough: BREAKTHROUGH.YellowGreen
     },
     {
         name: FACTION.yin,
@@ -246,7 +246,7 @@ export const FACTIONS: Factions[] = [
     {
         name: FACTION.yssaril,
         startingTech: ["Neural Motivator"],
-        breakthrough: BREAKTHROUGH.BlueGreen
+        breakthrough: BREAKTHROUGH.YellowGreen
     }
 ];
 
